@@ -54,6 +54,23 @@ axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 ## 4. Verification
 
-See `scripts/check.sh`, `PrintAxioms.lean`, `SupportingAxioms.lean`, `CLAIM_MAP.tsv`, and
-`AUDIT_NOTES.md`. Pending independent cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `SupportingAxioms.lean`, and sandboxed `bwrap` `lake comparator --paranoid`).
+Independently verified from an empty `.lake/build` on commit `b3ed61d69d0b5cbcb09f8fd06e35d3e7dc115475`
+(with all `12` `.lean` files, `comparator.json`, `CLAIM_MAP.tsv`, `AUDIT_NOTES.md`, `scripts/`,
+and build manifests carried over byte-identically):
+
+- **Cold `bash scripts/check.sh`:** `Build completed successfully (3680 jobs)`, `0` errors and `0`
+  warnings across all `9` zero-sorry proof modules (`RegistryChallenge` `2610` jobs with `2`
+  deliberate `sorry` placeholders).
+- **Axiom reports:** `PrintAxioms.lean` (`2/2` compared targets), `SupportingAxioms.lean` (`9/9`
+  supporting and companion declarations), and an independent full public probe (`14/14` public
+  theorems) depend strictly on standard axioms (`[propext, Classical.choice, Quot.sound]`, or
+  `[propext, Quot.sound]` for `single_root_class`; `0` custom axioms).
+- **Independent `leanchecker` `.olean` replay:** `7/7` leaf modules accepted (`Descent`, `Periods`,
+  `Heights`, `Torsion`, `Totient`, `TwoTerms`, `Companion.EffectiveInput`).
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels, both targets):**
+  - Standard (`2,618` jobs): `Your solution is okay!`;
+  - External standalone `nanoda 0.4.32`: `Your solution is okay!`;
+  - Paranoid (`--paranoid`, `6/6` bundled kernels: Lean paranoid, `lean4lean` `25,934`, `nanoda`,
+    `con-leche --verified` `25,937`, `con-ron --verified` `25,937`, Lean default): `Your solution is okay!`;
+  - Negative control (mutated `0 < T` to `1 < T` in `hadamard_period_test`): rejected with exit
+    code `1` (`SparseRecurrence.hadamard_period_test` mismatch).

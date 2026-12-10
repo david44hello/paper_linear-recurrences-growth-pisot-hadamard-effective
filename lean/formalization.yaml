@@ -151,9 +151,11 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pre-freeze statement audit completed on lean/RegistryChallenge.lean; pending independent cold
-    verification receipts (cold build, PrintAxioms, SupportingAxioms, and sandboxed lake
-    comparator).
+    Independent statement audit against the frozen v1.02 manuscript and cold verification on
+    Lean/Mathlib v4.35.0 passed with zero errors and zero warnings across all proof modules (3680
+    jobs, 2/2 PrintAxioms, 9/9 SupportingAxioms, and 14/14 public axiom probes strictly standard
+    axioms, 7/7 leaf leanchecker replays, and 4/4 sandboxed bwrap lake comparator runs across 7/7
+    kernels including standalone nanoda 0.4.32, --paranoid, and negative control exit 1).
 alignment:
   namespace: SparseRecurrence
   statements:
