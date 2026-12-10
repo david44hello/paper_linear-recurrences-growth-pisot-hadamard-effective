@@ -1,0 +1,183 @@
+version: v0.4
+project:
+  name: >-
+    Galois Coefficient Descent and Finite-Window Integrality Periods for Sparse Linear Recurrences
+    (Theorem 1.2 Step 4 and Theorem 1.4 Case 2)
+  description: >-
+    A Lean 4.35.0 formalization of two unconditional algebraic engines from "Effective Growth,
+    Pisot d-th Root, and Sparse Hadamard Quotient Theorems for Linear Recurrence Sequences" (Dave
+    Goel, v1.02, 27 pp.). The standalone Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean, 65 lines, 2 deliberate statement-side sorry placeholders)
+    compares two 100% unconditional theorems with exact definition matching strictly on Lean's
+    three standard axioms (propext, Classical.choice, Quot.sound): (1)
+    SparseRecurrence.pisot_coefficient_descent (Theorem 1.2, Section 4 Step 4: Galois coefficient
+    descent over a finite Galois extension L/K for a nondegenerate power sum whose d-th powers all
+    lie in K and at least one nonzero value lies in K, proved via van der Waerden's theorem and
+    Vandermonde independence); and (2) SparseRecurrence.hadamard_period_test (Theorem 1.4, Section
+    5 Case 2: exact finite-window reduction of the divisibility test D | A(n) for a
+    polynomial-exponential numerator over a characteristic-zero Dedekind domain with finite
+    quotients to n < m and one period T beyond the largest prime multiplicity m). Supporting
+    unconditional modules (lean/SparseRecurrence/) also formalize Lemma 2.3(1), (2), and (4), a
+    single-term progression test, and a two-term vanishing bound with alternative explicit
+    constants. A separate isolated companion module
+    (lean/SparseRecurrence/Companion/EffectiveInput.lean, never imported by SparseRecurrence.lean,
+    RegistryChallenge.lean, or RegistrySolution.lean) states the UNREFEREED December 7, 2026
+    effective Subspace Theorem as an explicit named Prop interface (zero Lean axioms) and derives
+    height_of_avoids_bounded_relations conditionally. The general effective Loxton-van der Poorten
+    growth bound (Theorem 1.1), effective sporadic-index thresholds and complete decision
+    algorithms in Theorems 1.2 and 1.4, and place-independent uniform height bounds (Remark 5.1)
+    are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B37
+  - 11J87
+  - 11D61
+  - 11Y16
+  - 68Q25
+sources:
+- title: "Effective Growth, Pisot d-th Root, and Sparse Hadamard Quotient Theorems for Linear Recurrence Sequences"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25066978
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25066978
+  relationship: formalizes
+- title: "On the growth of recurrence sequences"
+  authors:
+  - J. H. Loxton
+  - A. J. van der Poorten
+  id: 10.1017/S0305004100053445
+  type: paper
+  location: https://doi.org/10.1017/S0305004100053445
+  relationship: background
+- title: "Diophantine equations with power sums and Universal Hilbert Sets"
+  authors:
+  - Pietro Corvaja
+  - Umberto Zannier
+  id: 10.1016/S0019-3577(98)80001-3
+  type: paper
+  location: https://doi.org/10.1016/S0019-3577(98)80001-3
+  relationship: background
+- title: "Finiteness of integral values for the ratio of two linear recurrences"
+  authors:
+  - Pietro Corvaja
+  - Umberto Zannier
+  id: 10.1007/s002220200221
+  type: paper
+  location: https://doi.org/10.1007/s002220200221
+  relationship: background
+- title: "Heights in Diophantine Geometry"
+  authors:
+  - Enrico Bombieri
+  - Walter Gubler
+  id: 10.1017/CBO9780511542879
+  type: book
+  location: https://doi.org/10.1017/CBO9780511542879
+  relationship: background
+- title: "Recurrence Sequences"
+  authors:
+  - Graham Everest
+  - Alf van der Poorten
+  - Igor Shparlinski
+  - Thomas Ward
+  id: 10.1090/surv/104
+  type: book
+  location: https://doi.org/10.1090/surv/104
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares two unconditional theorems in lean/RegistryChallenge.lean (65 lines, 2 deliberate
+    statement-side sorry placeholders) and lean/RegistrySolution.lean:
+    SparseRecurrence.pisot_coefficient_descent (Theorem 1.2, Section 4 Step 4 Galois coefficient
+    descent) and SparseRecurrence.hadamard_period_test (Theorem 1.4, Section 5 Case 2 exact
+    finite-window integrality period test over a characteristic-zero Dedekind domain with finite
+    quotients), supported by unconditional modules under lean/SparseRecurrence/ (Descent, Periods,
+    Heights, Torsion, Totient, TwoTerms, plus root SparseRecurrence.lean and RegistrySolution.lean;
+    zero sorry, zero custom Lean axioms, zero native_decide). Isolated companion
+    SparseRecurrence/Companion/EffectiveInput.lean (never imported by SparseRecurrence.lean,
+    RegistryChallenge.lean, or RegistrySolution.lean) states the UNREFEREED effective Subspace
+    Theorem as an explicit named Prop interface (zero Lean axioms) and proves
+    height_of_avoids_bounded_relations conditionally. Does NOT formalize Theorem 1.1, effective
+    sporadic-index thresholds or complete decision algorithms in Theorems 1.2 and 1.4, or
+    Remark 5.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored and checked the Lean
+      4.35.0 proof library (lean/SparseRecurrence/), isolated Subspace companion interface (reusing
+      an independent Apache-2.0 formulation from the companion norm-form formalization), and
+      challenge/solution statements; a Google Gemini pilot session contributed the even/odd factor
+      argument for the supporting totient bound, which an auxiliary solver adapted and the Codex
+      prover integrated into the number-field torsion-period theorem; a Google Gemini coordinating
+      session packaged the pure Apache-2.0 Palomar Comparator branch and metadata; and an
+      independent Google Gemini verifier session (separate run, zero code authored) audited
+      statements against the frozen v1.02 manuscript and independently verified the cold build,
+      kernel axiom reports, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: the effective Loxton-van der Poorten growth theorem (Theorem 1.1), the
+    effective sporadic-index thresholds and full decision algorithms in Theorems 1.2 and 1.4, and
+    place-independent uniform height bounds (Remark 5.1) are NOT formalized in Lean.
+    (2) Scope and generality of compared engines: pisot_coefficient_descent holds in arbitrary
+    characteristic once all d-th powers and one nonzero value lie in K (the paper's analytic
+    sporadic-index cutoff enters before this step); hadamard_period_test applies over any
+    characteristic-zero Dedekind domain with finite quotients after clearing denominators, using
+    the exact prime-power quotient unit-group cardinalities directly (the numerical norm formula
+    for each cardinality is not separately proved here).
+    (3) Supporting arithmetic and isolated UNREFEREED companion: supporting module
+    SparseRecurrence.TwoTerms proves a two-term vanishing bound with alternative explicit constants
+    from scalar coefficient heights rather than the paper's joint coefficient height; isolated
+    module SparseRecurrence.Companion.EffectiveInput (never imported by Comparator or
+    SparseRecurrence) records the UNREFEREED effective Subspace Theorem as an explicit named Prop
+    interface AnnouncedEffectiveSubspace (zero Lean axioms) and proves
+    height_of_avoids_bounded_relations conditionally.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pre-freeze statement audit completed on lean/RegistryChallenge.lean; pending independent cold
+    verification receipts (cold build, PrintAxioms, SupportingAxioms, and sandboxed lake
+    comparator).
+alignment:
+  namespace: SparseRecurrence
+  statements:
+  - source: >-
+      Theorem 1.2, Section 4 Step 4 (Galois coefficient descent in the algebraic progression branch
+      of the sparse Pisot d-th root theorem): for a finite Galois extension L/K, d > 0, and
+      nondegenerate bases a_i in K^* (no ratio of distinct bases has finite multiplicative order),
+      if every d-th power of the simple power sum lies in K and at least one nonzero value lies in
+      K, then every coefficient lies in K.
+    lean: SparseRecurrence.pisot_coefficient_descent
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in SparseRecurrence.Descent via Mathlib's van der
+      Waerden theorem, Vandermonde independence, and Galois fixed-field descent.
+  - source: >-
+      Theorem 1.4, Section 5 Case 2 (exact finite-window integrality test after denominator clearing
+      in the sparse Hadamard quotient theorem): for a polynomial-exponential numerator A(n) over a
+      characteristic-zero Dedekind domain R with finite quotients and a positive integer D, reduces
+      the divisibility test D | A(n) to n < m and one period T beyond the largest prime-ideal
+      multiplicity m of D*R (including the unit-ideal case m = 0).
+    lean: SparseRecurrence.hadamard_period_test
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in SparseRecurrence.Periods via Mathlib's Dedekind
+      ideal factorization; T uses the prime-power quotient unit-group cardinalities directly.
