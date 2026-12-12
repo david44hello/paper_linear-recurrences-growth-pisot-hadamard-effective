@@ -5,7 +5,7 @@ module
 
 public import RegistrySolution
 
-/-! # Kernel dependency report for both compared Palomar declarations -/
+/-! # Kernel dependency report for coefficient descent and the supporting period test -/
 
 #check @SparseRecurrence.pisot_coefficient_descent
 #print axioms SparseRecurrence.pisot_coefficient_descent

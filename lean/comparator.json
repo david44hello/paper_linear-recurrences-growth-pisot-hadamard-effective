@@ -2,8 +2,7 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "SparseRecurrence.pisot_coefficient_descent",
-    "SparseRecurrence.hadamard_period_test"
+    "SparseRecurrence.pisot_coefficient_descent"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -1,76 +1,65 @@
-# What to Read — Proof Guide
+# Galois descent of coefficients of nondegenerate power sums
 
-This guide explains what `lean/` proves, how its Lean statements correspond to the frozen `v1.02`
-manuscript (*Effective Growth, Pisot d-th Root, and Sparse Hadamard Quotient Theorems for Linear
-Recurrence Sequences*, Dave Goel, December 10, 2026, 27 pp.), and how the release is verified.
+Let L/K be a finite Galois extension, d a positive integer and S(n) a sum
+of terms cᵢ aᵢⁿ with coefficients in L and nonzero bases in K. For i ≠ j,
+assume aᵢ/aⱼ has infinite multiplicative order. If S(n)ᵈ belongs to K for
+every natural n and **some nonzero S(n) itself belongs to K**, then all
+the coefficients belong to K.
 
-## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+The comparison is `SparseRecurrence.pisot_coefficient_descent`.
+It covers only the descent in [Theorem 1.2, Section 4, Step 4, subcase B1](https://doi.org/10.5281/zenodo.25066979),
+page 18, source lines 993–995.
 
-Both declarations in `comparator.json` are **100% unconditional**, checked with exact definition
-matching (`"definition_names": []`), and depend strictly on Mathlib and Lean's three standard
-axioms (`propext`, `Classical.choice`, `Quot.sound`):
+## Why require a nonzero value in K?
 
-1. **`SparseRecurrence.pisot_coefficient_descent`** (**Theorem 1.2, Section 4 Step 4**, lines
-   `997–999`, proved in `SparseRecurrence/Descent.lean`):
-   - For a finite Galois extension `L / K`, `d > 0`, and nondegenerate bases `a : Fin s → Kˣ`
-     (no ratio of distinct bases has finite multiplicative order), if every `d`-th power of
-     `∑ i, c i * algebraMap K L (a i : K) ^ n` lies in `K` and at least one nonzero value lies in
-     `K`, then every coefficient `c i` lies in `K`.
-   - Uses Mathlib's van der Waerden theorem, Vandermonde determinant independence, and Galois
-     fixed-field descent; holds in arbitrary characteristic without external analytic inputs.
-2. **`SparseRecurrence.hadamard_period_test`** (**Theorem 1.4, Section 5 Case 2**, lines
-   `1152–1167`, proved in `SparseRecurrence/Periods.lean`):
-   - Over a characteristic-zero Dedekind domain `R` with finite quotients, for a polynomial-exponential
-     numerator `A n = ∑ i, (P i).eval (n : R) * b i ^ n` and positive integer `D`, defines
-     `m = cutoff (Ideal.span {(D : R)})` (largest prime exponent in `D·R`) and
-     `T = period D (Ideal.span {(D : R)})` (lcm of `D` and the prime-power quotient unit-group
-     cardinalities), and proves `0 < T` and
-     `(D : R) ∣ A n ↔ (D : R) ∣ A (if n < m then n else m + (n - m) % T)` for all `n : ℕ`.
-   - Uses Mathlib's Dedekind ideal factorization; covers the unit ideal case (`m = 0`) cleanly.
-     Note: `T` uses the exact unit-group cardinalities directly; the numerical norm formula for each
-     cardinality is not separately proved here.
+Take K = ℚ, L = ℚ(√2), d = 2 and S(n) = √2(1 − 2ⁿ). The bases 1 and 2
+have a ratio of infinite order. Every square S(n)² is rational, and
+S(0) = 0 is rational too. Neither coefficient is rational. A zero value
+therefore cannot replace the required nonzero value in K.
 
-## 2. Supporting Unconditional Modules & Isolated `UNREFEREED` Companion
+## The Lean argument
 
-- **Supporting unconditional declarations** (probed in `SupportingAxioms.lean`):
-  - `SparseRecurrence/Torsion.lean` & `SparseRecurrence/Totient.lean`: `torsion_period_le`,
-    `power_image_torsion_free`, `powers_ratio` (**Lemma 2.3(1)**);
-  - `SparseRecurrence/Heights.lean`: `clear_normalized`, `clear_projective` (**Lemma 2.3(2)**),
-    `linear_log_threshold` (**Lemma 2.3(4)**);
-  - `SparseRecurrence/TwoTerms.lean`: `two_term_zero_bound` (two-term vanishing base case with
-    alternative explicit constants) and `single_root_class` (single-term progression test).
-- **Isolated `UNREFEREED` companion** (`SparseRecurrence/Companion/EffectiveInput.lean`, **NEVER
-  imported** by `SparseRecurrence.lean`, `RegistryChallenge.lean`, or `RegistrySolution.lean`):
-  - Declares zero Lean axioms; states the announced effective Subspace Theorem as an explicit named
-    `Prop` interface (`AnnouncedEffectiveSubspace`) and proves
-    `height_of_avoids_bounded_relations` conditionally.
+In [Descent.lean](SparseRecurrence/Descent.lean), each automorphism fixing K
+takes each value of the sum to that value times a d-th root of unity.
+At a zero value we may choose one. Use those roots as finitely many colors.
+Mathlib supplies a monochromatic arithmetic progression of length equal
+to the number of bases. The positive stride preserves distinctness of the
+powered bases because no ratio of different bases has finite order.
 
-## 3. Not Formalized
+Vandermonde independence now gives one common factor for the action on
+all coefficients. The nonzero value in K forces that factor to be one.
+The fixed-field theorem puts all coefficients in K. This progression
+argument replaces the printed infinite-subsequence argument.
 
-- **Theorem 1.1** (general effective Loxton–van der Poorten growth bound);
-- Effective sporadic-index thresholds and complete decision algorithms in **Theorems 1.2 and 1.4**
-  beyond the two compared algebraic engines;
-- Uniform place-independent height bounds (**Remark 5.1**).
+## Other results and checks
 
-## 4. Verification
+The finite-window divisibility test of Section 5, Case 2, lines 1160–1168,
+remains a separate library result. The [claim map](CLAIM_MAP.tsv) also
+lists the supporting bounds. The isolated companion takes the unrefereed
+effective Subspace Theorem as an explicit assumption. The coefficient
+descent does not use that assumption. The general decision algorithms
+and effective sporadic-index bounds remain outside the formalization.
 
-Independently verified from an empty `.lake/build` on commit `b3ed61d69d0b5cbcb09f8fd06e35d3e7dc115475`
-(with all `12` `.lean` files, `comparator.json`, `CLAIM_MAP.tsv`, `AUDIT_NOTES.md`, `scripts/`,
-and build manifests carried over byte-identically):
+From this directory run `bash scripts/check.sh`. The file `PrintAxioms.lean`
+covers the selected descent theorem and the separate period test.
+`SupportingAxioms.lean` covers nine other declarations. With Comparator
+installed, run `lake comparator --config=comparator.json`. Only the
+descent statement in `RegistryChallenge.lean` has a deliberate placeholder.
 
-- **Cold `bash scripts/check.sh`:** `Build completed successfully (3680 jobs)`, `0` errors and `0`
-  warnings across all `9` zero-sorry proof modules (`RegistryChallenge` `2610` jobs with `2`
-  deliberate `sorry` placeholders).
-- **Axiom reports:** `PrintAxioms.lean` (`2/2` compared targets), `SupportingAxioms.lean` (`9/9`
-  supporting and companion declarations), and an independent full public probe (`14/14` public
-  theorems) depend strictly on standard axioms (`[propext, Classical.choice, Quot.sound]`, or
-  `[propext, Quot.sound]` for `single_root_class`; `0` custom axioms).
-- **Independent `leanchecker` `.olean` replay:** `7/7` leaf modules accepted (`Descent`, `Periods`,
-  `Heights`, `Torsion`, `Totient`, `TwoTerms`, `Companion.EffectiveInput`).
-- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, `7/7` kernels, both targets):**
-  - Standard (`2,618` jobs): `Your solution is okay!`;
-  - External standalone `nanoda 0.4.32`: `Your solution is okay!`;
-  - Paranoid (`--paranoid`, `6/6` bundled kernels: Lean paranoid, `lean4lean` `25,934`, `nanoda`,
-    `con-leche --verified` `25,937`, `con-ron --verified` `25,937`, Lean default): `Your solution is okay!`;
-  - Negative control (mutated `0 < T` to `1 < T` in `hadamard_period_test`): rejected with exit
-    code `1` (`SparseRecurrence.hadamard_period_test` mismatch).
+The clean build passed with 11 axiom reports and one warning for that
+placeholder. The selected theorem uses only `propext`, `Classical.choice`
+and `Quot.sound`. Standard, external NanoDa 0.4.32 and paranoid comparison
+all accepted this theorem.
+
+Seven leaf modules passed an earlier replay. Their source files and build
+inputs are unchanged. A separate check of the full library export covered
+all 52 requested constants. The export contained 62,559 records including
+dependencies, with SHA-256
+`cdd17a6c752a8772213e64fc9907a027a8bca1f4301158649880b3411141b6f1`.
+
+All seven export checker runs passed. Lean accepted the export in default
+and paranoid modes. lean4lean checked 62,556 declarations. In verified mode,
+con-leche and con-ron each accepted 62,559. Bundled NanoDa and standalone
+NanoDa 0.4.32 each checked 64,748 with no typechecking errors and one
+diagnostic while printing axioms. These two runs use the same implementation.
+Declaration counts follow each tool's convention.
